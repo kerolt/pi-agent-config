@@ -1,4 +1,13 @@
 [appearance]
+pi-libtui.powerline = false
+pi-libtui.toolIndicator = "inherit"
+pi-libtui.iconPack = "nerd-fonts"
+pi-libtui.powerlineButtons = false
+pi-libtui.softCursor = false
+pi-libtui.workingTextEffect = "inherit"
+pi-libtui.textEffectScope = "message"
+pi-libtui.userMessageBubbles = false
+pi-libtui.workingIndicator = "braille-pulse"
 pi.theme = "codex"
 pi.quietStartup = true
 pi.hideThinkingBlock = true
@@ -10,15 +19,6 @@ pi.fullscreenScrollbar = "hidden"
 pi.markdown.codeBlockIndent = ""
 pi.markdown.mermaid = "final"
 pi.terminal.showImages = false
-pi-libtui.powerline = false
-pi-libtui.toolIndicator = "inherit"
-pi-libtui.iconPack = "nerd-fonts"
-pi-libtui.powerlineButtons = false
-pi-libtui.softCursor = false
-pi-libtui.workingTextEffect = "inherit"
-pi-libtui.textEffectScope = "message"
-pi-libtui.userMessageBubbles = false
-pi-libtui.workingIndicator = "braille-pulse"
 
 [behavior]
 pi.cacheWarming = "idle"
