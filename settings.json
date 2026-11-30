@@ -46,7 +46,8 @@
     "{\"source\":\"npm:awesome-pi-themes\",\"scope\":\"user\"}": "1.2.19"
   },
   "terminal": {
-    "showImages": false
+    "showImages": true,
+    "imageWidthCells": 60
   },
   "cacheWarming": "idle",
   "doubleEscapeAction": "tree",
@@ -59,5 +60,9 @@
     "cacheWarming": true,
     "compactionCosts": true,
     "reasoningDrops": true
+  },
+  "images": {
+    "blockImages": false,
+    "autoResize": true
   }
 }

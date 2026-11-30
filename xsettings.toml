@@ -18,7 +18,10 @@ pi.fullscreenExitOutput = "resume-hint"
 pi.fullscreenScrollbar = "hidden"
 pi.markdown.codeBlockIndent = ""
 pi.markdown.mermaid = "final"
-pi.terminal.showImages = false
+pi.terminal.showImages = true
+pi.terminal.imageWidthCells = 60
+pi.images.blockImages = false
+pi.images.autoResize = true
 
 [behavior]
 pi.cacheWarming = "idle"
