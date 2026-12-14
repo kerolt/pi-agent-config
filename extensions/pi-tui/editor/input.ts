@@ -26,6 +26,12 @@ type EditorInternals = {
 	renderedAutocompleteHeight: number;
 };
 
+/** 按键管理器与历史游标都是私有字段，读取时做一次类型转换 */
+type KeybindingsInternals = {
+	keybindings: KeybindingsManager;
+	historyIndex: number;
+};
+
 export default function (pi: ExtensionAPI) {
 	pi.on("session_start", (_event, ctx) => {
 		if (!ctx.hasUI) {
@@ -40,6 +46,25 @@ export default function (pi: ExtensionAPI) {
 			/** 文字缩进固定为提示符宽度，主题设置不应改变它 */
 			setPaddingX(): void {
 				super.setPaddingX(PROMPT_WIDTH);
+			}
+
+			/** ctrl+c 清掉的内容也进历史，按上箭头能找回来 */
+			override handleInput(data: string): void {
+				const internals = this as unknown as KeybindingsInternals;
+				if (internals.keybindings === undefined) {
+					markDegraded("编辑器缺少 keybindings");
+				}
+				else if (internals.keybindings.matches(data, "app.clear")) {
+					const text = this.getText();
+
+					// 正在浏览历史时，屏幕上的文字本来就存在历史里，重复加入只会打乱顺序
+					const browsing = (internals.historyIndex ?? -1) >= 0;
+					if (!browsing && text.trim() !== "") {
+						this.addToHistory(text);
+					}
+				}
+
+				super.handleInput(data);
 			}
 
 			protected override renderTopBorder(width: number, hiddenLineCount: number): string {
