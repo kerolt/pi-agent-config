@@ -34,7 +34,7 @@ const TAIL_CHARS = 4000;
 const PREVIEW_CHARS = 400;
 
 /** 组件实例与安装状态放在全局符号下，reload 之后继续用同一个 */
-const STATE_KEY = Symbol.for("pi.ompi.thinking-dock");
+const STATE_KEY = Symbol.for("kerolt.pi-tui.thinking-dock");
 
 type DockState = {
 	component?: ThinkingDock;

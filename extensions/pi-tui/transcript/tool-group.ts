@@ -24,7 +24,7 @@ import { tryCurrentTheme } from "../lib/codex-style.ts";
 import { flushDegraded, markDegraded } from "../lib/degrade.ts";
 
 /** 补丁与组状态放在全局符号下，reload 之后仍然只有一份 */
-const STATE_KEY = Symbol.for("pi.ompi.tool-groups");
+const STATE_KEY = Symbol.for("kerolt.pi-tui.tool-groups");
 
 /** 组头的刷新间隔，与工具行的转圈保持一致 */
 const SPINNER_FRAMES = ["⠋", "⠙", "⠹", "⠸", "⠼", "⠴", "⠦", "⠧", "⠇", "⠏"];
@@ -235,7 +235,7 @@ function install(): void {
 		addChild(component: Component): void;
 	};
 
-	const key = Symbol.for("pi.ompi.tool-groups.patch");
+	const key = Symbol.for("kerolt.pi-tui.tool-groups.patch");
 	if ((proto as unknown as Record<symbol, boolean>)[key] === true) {
 		return;
 	}

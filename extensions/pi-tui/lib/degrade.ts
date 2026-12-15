@@ -1,6 +1,6 @@
 import type { ExtensionContext } from "@earendil-works/pi-coding-agent";
 
-const STATE_KEY = Symbol.for("pi.ompi.degrade");
+const STATE_KEY = Symbol.for("kerolt.pi-tui.degrade");
 
 type DegradeState = {
 	seen: Set<string>;
